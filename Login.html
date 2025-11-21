@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login — RedBus</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>main{max-width:480px;margin:40px auto}</style>
+</head>
+<body>
+  <main>
+    <h1>Login</h1>
+    <form id="login-form">
+      <label>Email<br><input name="email" type="email" required></label>
+      <label>Password<br><input name="password" type="password" required></label>
+      <div style="margin-top:12px">
+        <button class="btn" type="submit">Log in</button>
+        <a class="btn alt" href="register.html">Register</a>
+      </div>
+      <p id="login-msg" style="color:var(--muted);margin-top:10px"></p>
+    </form>
+  </main>
+  <script>
+    (function(){
+      const STORAGE_USERS = 'redbus_users_v1';
+      const STORAGE_SESSION = 'redbus_session_v1';
+      const form = document.getElementById('login-form');
+      const msg = document.getElementById('login-msg');
+      function loadUsers(){ try{ return JSON.parse(localStorage.getItem(STORAGE_USERS))||[] }catch(e){return []} }
+      form.addEventListener('submit', e=>{
+        e.preventDefault();
+        const f = new FormData(form);
+        const email = f.get('email').trim();
+        const password = f.get('password');
+        const users = loadUsers();
+        const matched = users.find(u=>u.email===email && u.password===password);
+        if(matched){
+          localStorage.setItem(STORAGE_SESSION, JSON.stringify({email:matched.email,name:matched.name}));
+          msg.textContent = 'Login successful — redirecting...';
+          setTimeout(()=> location.href='index.html',700);
+        } else { msg.textContent = 'Invalid credentials'; }
+      });
+    })();
+  </script>
+</body>
+</html>

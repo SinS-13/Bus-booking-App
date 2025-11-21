@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RedBus - Seat Booking</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="top-header">
+      <h1>RedBus — Seat Booking</h1>
+      <nav id="user-nav">
+        <a href="login.html" id="nav-login">Login</a>
+        <a href="register.html" id="nav-register" class="nav-register">Register</a>
+      </nav>
+    </header>
+
+    <section class="travel-controls">
+      <label>From<br><input id="from" placeholder="Origin" ></label>
+      <label>To<br><input id="to" placeholder="Destination"></label>
+      <label>Date<br><input id="date" type="date"></label>
+      <label>Bus type<br>
+        <select id="bus-type">
+          <option value="sleeper">Sleeper</option>
+          <option value="seater">Seater</option>
+          <option value="ac">AC</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="bus">
+      <div class="legend">
+        <span class="legend-item available"></span> Available
+        <span class="legend-item selected"></span> Selected
+        <span class="legend-item reserved"></span> Reserved
+      </div>
+
+      <div class="screen">Front of bus</div>
+
+      <form id="seat-form" class="seat-map" action="#" method="GET">
+        <!-- seats will be represented as checkboxes with labels showing seat numbers -->
+        <div class="row">
+          <div class="col seats">
+            <div class="seat-group">
+              <!-- Left window side: two seats per row -->
+              <!-- We'll generate 12 rows (24 seats on left) and 2 seats on right -> total 40 seats typical bus -->
+            </div>
+          </div>
+        </div>
+
+        <div class="seat-grid" aria-label="Bus seats">
+          <!-- We'll hardcode 40 seats with some reserved -->
+          <!-- Layout: 4 columns: [A][B]  aisle  [C][D]  (2+2) -->
+          <!-- Seat ids: 1..40 -->
+
+          <!-- generate rows -->
+          
+          <!-- Row template -->
+          
+          <!-- We'll manually add seats to keep HTML simple -->
+
+          <div class="seat-row">
+            <div class="seat">
+              <input type="checkbox" id="s1" name="seats" value="1">
+              <label for="s1">1</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s2" name="seats" value="2" class="reserved" disabled>
+              <label for="s2">2</label>
+            </div>
+            <div class="aisle"></div>
+            <div class="seat">
+              <input type="checkbox" id="s3" name="seats" value="3">
+              <label for="s3">3</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s4" name="seats" value="4">
+              <label for="s4">4</label>
+            </div>
+          </div>
+
+          <!-- repeat with a few reserved seats scattered -->
+          
+          <div class="seat-row">
+            <div class="seat">
+              <input type="checkbox" id="s5" name="seats" value="5">
+              <label for="s5">5</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s6" name="seats" value="6">
+              <label for="s6">6</label>
+            </div>
+            <div class="aisle"></div>
+            <div class="seat">
+              <input type="checkbox" id="s7" name="seats" value="7" class="reserved" disabled>
+              <label for="s7">7</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s8" name="seats" value="8">
+              <label for="s8">8</label>
+            </div>
+          </div>
+
+          <!-- more rows -->
+          <div class="seat-row">
+            <div class="seat">
+              <input type="checkbox" id="s9" name="seats" value="9">
+              <label for="s9">9</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s10" name="seats" value="10">
+              <label for="s10">10</label>
+            </div>
+            <div class="aisle"></div>
+            <div class="seat">
+              <input type="checkbox" id="s11" name="seats" value="11">
+              <label for="s11">11</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s12" name="seats" value="12" class="reserved" disabled>
+              <label for="s12">12</label>
+            </div>
+          </div>
+
+          <div class="seat-row">
+            <div class="seat">
+              <input type="checkbox" id="s13" name="seats" value="13">
+              <label for="s13">13</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s14" name="seats" value="14" class="reserved" disabled>
+              <label for="s14">14</label>
+            </div>
+            <div class="aisle"></div>
+            <div class="seat">
+              <input type="checkbox" id="s15" name="seats" value="15">
+              <label for="s15">15</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s16" name="seats" value="16">
+              <label for="s16">16</label>
+            </div>
+          </div>
+
+          <div class="seat-row">
+            <div class="seat">
+              <input type="checkbox" id="s17" name="seats" value="17">
+              <label for="s17">17</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s18" name="seats" value="18">
+              <label for="s18">18</label>
+            </div>
+            <div class="aisle"></div>
+            <div class="seat">
+              <input type="checkbox" id="s19" name="seats" value="19">
+              <label for="s19">19</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s20" name="seats" value="20" class="reserved" disabled>
+              <label for="s20">20</label>
+            </div>
+          </div>
+
+          <div class="seat-row">
+            <div class="seat">
+              <input type="checkbox" id="s21" name="seats" value="21">
+              <label for="s21">21</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s22" name="seats" value="22">
+              <label for="s22">22</label>
+            </div>
+            <div class="aisle"></div>
+            <div class="seat">
+              <input type="checkbox" id="s23" name="seats" value="23">
+              <label for="s23">23</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s24" name="seats" value="24">
+              <label for="s24">24</label>
+            </div>
+          </div>
+
+          <div class="seat-row">
+            <div class="seat">
+              <input type="checkbox" id="s25" name="seats" value="25" class="reserved" disabled>
+              <label for="s25">25</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s26" name="seats" value="26">
+              <label for="s26">26</label>
+            </div>
+            <div class="aisle"></div>
+            <div class="seat">
+              <input type="checkbox" id="s27" name="seats" value="27">
+              <label for="s27">27</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s28" name="seats" value="28">
+              <label for="s28">28</label>
+            </div>
+          </div>
+
+          <div class="seat-row">
+            <div class="seat">
+              <input type="checkbox" id="s29" name="seats" value="29">
+              <label for="s29">29</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s30" name="seats" value="30">
+              <label for="s30">30</label>
+            </div>
+            <div class="aisle"></div>
+            <div class="seat">
+              <input type="checkbox" id="s31" name="seats" value="31">
+              <label for="s31">31</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s32" name="seats" value="32">
+              <label for="s32">32</label>
+            </div>
+          </div>
+
+          <div class="seat-row">
+            <div class="seat">
+              <input type="checkbox" id="s33" name="seats" value="33">
+              <label for="s33">33</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s34" name="seats" value="34">
+              <label for="s34">34</label>
+            </div>
+            <div class="aisle"></div>
+            <div class="seat">
+              <input type="checkbox" id="s35" name="seats" value="35">
+              <label for="s35">35</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s36" name="seats" value="36">
+              <label for="s36">36</label>
+            </div>
+          </div>
+
+          <div class="seat-row">
+            <div class="seat">
+              <input type="checkbox" id="s37" name="seats" value="37">
+              <label for="s37">37</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s38" name="seats" value="38" class="reserved" disabled>
+              <label for="s38">38</label>
+            </div>
+            <div class="aisle"></div>
+            <div class="seat">
+              <input type="checkbox" id="s39" name="seats" value="39">
+              <label for="s39">39</label>
+            </div>
+            <div class="seat">
+              <input type="checkbox" id="s40" name="seats" value="40">
+              <label for="s40">40</label>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Confirm Selection</button>
+          <button type="reset" class="btn alt">Reset</button>
+        </div>
+      </form>
+
+      <aside class="summary">
+        <h2>Selection</h2>
+        <p id="selected-list">No seats selected.</p>
+      </aside>
+    </section>
+  </main>
+  
+  <!-- Booking modal -->
+  <div id="booking-modal" class="modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Confirm Booking</h3>
+      <form id="booking-form">
+        <label>Name<br><input name="name" required></label>
+        <label>Email<br><input name="email" type="email" required></label>
+        <label>Phone<br><input name="phone" required></label>
+        <div class="modal-actions">
+          <button type="submit" class="btn">Pay & Book</button>
+          <button type="button" id="modal-cancel" class="btn alt">Cancel</button>
+        </div>
+      </form>
+      <div id="modal-message" class="modal-message" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    // Interactive booking script with per-trip reservations and login requirement
+    (function(){
+      const MAX_SELECT = 6;
+      const RES_KEY = 'redbus_reservations_v1';
+      const LEGACY_KEY = 'redbus_reserved_seats_v1';
+      const SESSION_KEY = 'redbus_session_v1';
+      const form = document.getElementById('seat-form');
+      const selectedList = document.getElementById('selected-list');
+      const modal = document.getElementById('booking-modal');
+      const bookingForm = document.getElementById('booking-form');
+      const modalCancel = document.getElementById('modal-cancel');
+      const modalMessage = document.getElementById('modal-message');
+      const nav = document.getElementById('user-nav');
+      const fromInput = document.getElementById('from');
+      const toInput = document.getElementById('to');
+      const dateInput = document.getElementById('date');
+      const busTypeInput = document.getElementById('bus-type');
+
+      function loadReservations(){
+        try{
+          const raw = localStorage.getItem(RES_KEY);
+          if(raw) return JSON.parse(raw);
+          // migrate legacy simple list if present
+          const legacy = localStorage.getItem(LEGACY_KEY);
+          if(legacy){
+            try{
+              const arr = JSON.parse(legacy) || [];
+              const migrated = arr.map(s=>({seat:s, tripKey:'global', created:Date.now()}));
+              localStorage.setItem(RES_KEY, JSON.stringify(migrated));
+              localStorage.removeItem(LEGACY_KEY);
+              return migrated;
+            }catch(e){return []}
+          }
+          return [];
+        }catch(e){return []}
+      }
+      function saveReservations(arr){ localStorage.setItem(RES_KEY, JSON.stringify(arr)); }
+
+      function getSession(){ try{ return JSON.parse(localStorage.getItem(SESSION_KEY)); }catch(e){return null} }
+
+      function updateNav(){
+        const sess = getSession();
+        if(sess && sess.email){
+          nav.innerHTML = `<span>Hello, ${escapeHtml(sess.name||sess.email)}</span> <a href="#" id="logout" class="nav-register">Logout</a>`;
+          const logout = document.getElementById('logout');
+          logout.addEventListener('click', e=>{ e.preventDefault(); localStorage.removeItem(SESSION_KEY); location.reload(); });
+        } else {
+          nav.innerHTML = '<a href="login.html" id="nav-login">Login</a> <a href="register.html" id="nav-register" class="nav-register">Register</a>';
+        }
+      }
+
+      function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+      function tripKey(){
+        const from = (fromInput.value||'').trim();
+        const to = (toInput.value||'').trim();
+        const date = (dateInput.value||'').trim();
+        const type = (busTypeInput.value||'').trim();
+        return `${from}|${to}|${date}|${type}`;
+      }
+
+      function refreshReservedSeats(){
+        const reservations = loadReservations();
+        const key = tripKey();
+        // build set of reserved seats for this trip
+        const reservedSet = new Set(reservations.filter(r=>r.tripKey===key).map(r=>r.seat));
+        // clear any previous reserved classes
+        Array.from(form.querySelectorAll('input[type="checkbox"]')).forEach(cb=>{
+          cb.classList.remove('reserved');
+          // reset disabled state; it will be adjusted by updateSummary
+          cb.disabled = false;
+        });
+        // apply reserved for this trip
+        Array.from(form.querySelectorAll('input[type="checkbox"]')).forEach(cb=>{
+          if(reservedSet.has(cb.value)){
+            cb.checked = false;
+            cb.disabled = true;
+            cb.classList.add('reserved');
+          }
+        });
+        updateSummary();
+      }
+
+      function updateSummary(){
+        const checked = Array.from(form.querySelectorAll('input[type="checkbox"]:not(:disabled):checked'));
+        if(checked.length === 0){
+          selectedList.textContent = 'No seats selected.';
+        } else {
+          selectedList.textContent = 'Selected seats: ' + checked.map(c=>c.value).join(', ');
+        }
+        // enforce max selection
+        if(checked.length >= MAX_SELECT){
+          Array.from(form.querySelectorAll('input[type="checkbox"]:not(:disabled):not(:checked)')).forEach(cb=> cb.disabled = true );
+        } else {
+          Array.from(form.querySelectorAll('input[type="checkbox"]:not(.reserved)')).forEach(cb=>{ if(!cb.checked) cb.disabled = false });
+          // re-disable truly reserved ones
+          Array.from(form.querySelectorAll('input[type="checkbox"].reserved')).forEach(cb=> cb.disabled = true);
+        }
+      }
+
+      // wire up events
+      form.addEventListener('change', updateSummary);
+      form.addEventListener('reset', ()=> setTimeout(updateSummary,0));
+
+      // refresh when trip details change
+      [fromInput,toInput,dateInput,busTypeInput].forEach(el=> el.addEventListener('change', refreshReservedSeats));
+
+      updateNav();
+      refreshReservedSeats();
+
+      // Preselect via URL ?select=1,4,6
+      try{
+        const params = new URLSearchParams(location.search);
+        if(params.has('select')){
+          const pre = params.get('select').split(',').map(s=>s.trim());
+          pre.forEach(v=>{
+            const cb = form.querySelector('input[type="checkbox"][value="'+v+'"]');
+            if(cb && !cb.disabled) cb.checked = true;
+          });
+          updateSummary();
+        }
+      }catch(e){}
+
+      // Confirm selection -> open modal (require login)
+      form.addEventListener('submit', e=>{
+        e.preventDefault();
+        const sess = getSession();
+        if(!sess || !sess.email){
+          // require login
+          if(confirm('You must be logged in to book seats. Go to login page?')){
+            location.href = 'login.html';
+          }
+          return;
+        }
+        const checked = Array.from(form.querySelectorAll('input[type="checkbox"]:not(:disabled):checked'));
+        if(checked.length === 0){ alert('Please select at least one seat'); return; }
+        // show modal
+        modal.style.display = 'block';
+        modal.setAttribute('aria-hidden','false');
+        modalMessage.textContent = `You are booking ${checked.length} seat(s): ` + checked.map(c=>c.value).join(', ');
+      });
+
+      modalCancel.addEventListener('click', ()=>{
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden','true');
+      });
+
+      bookingForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const sess = getSession();
+        if(!sess || !sess.email){
+          modalMessage.textContent = 'Session expired — please login again.';
+          setTimeout(()=> location.href='login.html',900);
+          return;
+        }
+        const checked = Array.from(form.querySelectorAll('input[type="checkbox"]:not(:disabled):checked'));
+        const seats = checked.map(c=>c.value);
+        const reservations = loadReservations();
+        const key = tripKey();
+        const from = (fromInput.value||'').trim();
+        const to = (toInput.value||'').trim();
+        const date = (dateInput.value||'').trim();
+        const busType = (busTypeInput.value||'').trim();
+
+        modalMessage.textContent = 'Processing payment...';
+        setTimeout(()=>{
+          // on success, persist reservations for this trip
+          seats.forEach(s=>{
+            reservations.push({seat:s, tripKey:key, userEmail:sess.email, userName:sess.name||'', from,to,date,busType, created: Date.now()});
+          });
+          saveReservations(reservations);
+          // update UI
+          seats.forEach(v=>{
+            const cb = form.querySelector('input[type="checkbox"][value="'+v+'"]');
+            if(cb){ cb.checked = false; cb.disabled = true; cb.classList.add('reserved'); }
+          });
+          modalMessage.textContent = 'Payment successful! Seats reserved: ' + seats.join(', ');
+          setTimeout(()=>{
+            modal.style.display = 'none';
+            modal.setAttribute('aria-hidden','true');
+            bookingForm.reset();
+            updateSummary();
+          }, 1200);
+        }, 1100);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Register — RedBus</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>main{max-width:480px;margin:40px auto}</style>
+</head>
+<body>
+  <main>
+    <h1>Register</h1>
+    <form id="register-form">
+      <label>Name<br><input name="name" required></label>
+      <label>Email<br><input name="email" type="email" required></label>
+      <label>Password<br><input name="password" type="password" required></label>
+      <div class="spaced-top">
+        <button class="btn" type="submit">Create account</button>
+        <a class="btn alt" href="login.html">Back to login</a>
+      </div>
+      <p id="reg-msg" class="muted"></p>
+    </form>
+  </main>
+  <script>
+    (function(){
+      const STORAGE_USERS = 'redbus_users_v1';
+      const form = document.getElementById('register-form');
+      const msg = document.getElementById('reg-msg');
+      function loadUsers(){ try{ return JSON.parse(localStorage.getItem(STORAGE_USERS))||[] }catch(e){return []} }
+      function saveUsers(u){ localStorage.setItem(STORAGE_USERS, JSON.stringify(u)); }
+      form.addEventListener('submit', e=>{
+        e.preventDefault();
+        const f = new FormData(form);
+        const name = f.get('name').trim();
+        const email = f.get('email').trim();
+        const password = f.get('password');
+        const users = loadUsers();
+        if(users.find(u=>u.email===email)){
+          msg.textContent = 'Email already registered'; return;
+        }
+        users.push({name,email,password});
+        saveUsers(users);
+        msg.textContent = 'Account created — redirecting to login...';
+        setTimeout(()=> location.href='login.html',900);
+      });
+    })();
+  </script>
+</body>
+</html>
